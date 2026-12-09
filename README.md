@@ -40,6 +40,20 @@ A project is one JSON bundle with these layers.
 
 The content hash is a SHA 256 over the canonical sorted JSON, excluding the hash field itself.
 
+## Recovery, items, revives and fleeing
+
+These are set in the Charter and in Rules, and ENGINE:BATTLE honors them.
+
+Charter, Battle options, has two recovery settings. Recovery picks how the party heals: battle (a full refill after every battle, the default when nothing is set), items (only magic and items heal), or walk (slow recovery on foot as well as magic and items). Walking recovery is the number of steps it takes to recover 1 percent of each member's HP and MP, and applies to the walk mode only. The engine itself does not carry HP between battles; the player reads these settings and passes each member's current HP and MP into the next fight.
+
+Items. The engine takes an optional inventory (item ID to count) with the battle data. Every consumable in it whose Effect ability exists shows up under an Item command, uses that ability for free (no MP, no charge time), and is spent when used. The result carries the inventory that is left. Automatic play never spends items. `outsideAbilities` and `useOutside` let a menu fire a healing or reviving ability or item away from a battle with the same math.
+
+Revives. An ability of the heal kind can now be marked Revives in Rules. It brings a fallen ally back with the healed amount of HP. In battle the fallen are listed under `awaiting.targets.fallen`, and a reviving ability can only pick from them. A Phoenix Down is an item whose Effect is a reviving ability.
+
+Fleeing. A troop has a Flee chance flag from 0 to 1. Leave it empty to use party speed against enemy speed (10 to 90 percent). No escape still blocks Flee entirely, which is how a boss is made unfleeable.
+
+Drops. An enemy's Drops list (item and chance) is rolled by the player after each won battle.
+
 ## Forward and broken references
 
 A reference whose prefix belongs to a namespace that is not opened is forward. It is legal and is recorded with the forge that owes it, for example a character portrait that points at por_ records owed by forge 147. A reference into an opened namespace that lacks the ID is broken, and a broken reference blocks Final export. An enum value outside its declared vocabulary is an error. Module rules and advisory checks are warnings. A Draft export is always allowed.
