@@ -22,6 +22,16 @@ Days 150 and 151 build on the bundles those four forges export. Their plan is ou
 2. Codex. Generate the record types that the locked ruleset calls for, for example Materia for the Saga preset or Class for the Classic preset. Regenerating after an amendment keeps your records and reports what changed.
 3. Rules. Author characters, abilities, items, equipment, enemies, families, gambits, troops, shops, weather, limits, and the Expected Party State. Fight your troops by hand in the Arena, then run the Simulator to see whether the balance matches the targets you set.
 
+## Recent additions
+
+Chapters carry place names. Each Charter chapter has fields for its start town, cave, key dungeon and boss dungeon, and Day 148 uses those names for the sites it builds. Renaming one in an amendment bumps the Charter version.
+
+Battle options in the Ruleset: Leveling (experience, the default, or chapter, where levels follow the chapter's target), Level floor (keeps experience mode within a set number of levels of the chapter's target), and Inn price with a per chapter rise.
+
+Characters have a Joins in chapter field and a Joining line. Day 149 builds a recruit event from them, and the Day 150 Game Guide reads the chapter to say where each ally appears.
+
+A boss is any enemy marked as one. Give every chapter a boss troop here. Story Forge fills an empty slot with a stand in, but a real boss from your Codex is better, with a family weakness, drops and notes the Game Guide can print.
+
 ## The Arena and the Simulator
 
 The Arena fights one troop at a time on a canvas at the internal resolution from the Charter. Battles replay exactly from a battle code.
