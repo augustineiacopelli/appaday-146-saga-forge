@@ -24,6 +24,8 @@ Days 150 and 151 build on the bundles those four forges export. Their plan is ou
 
 ## Recent additions
 
+Restoring MP and resting. A heal ability has three more fields: Restores (HP, MP or both), Full restore, and Field only. An item whose effect is such an ability can refill MP, or act as a tent that refills HP and MP for the whole party and can be used only outside a fight. Battles show the MP recovered in the log.
+
 Chapters carry place names. Each Charter chapter has fields for its start town, cave, key dungeon and boss dungeon, and Day 148 uses those names for the sites it builds. Renaming one in an amendment bumps the Charter version.
 
 Battle options in the Ruleset: Leveling (experience, the default, or chapter, where levels follow the chapter's target), Level floor (keeps experience mode within a set number of levels of the chapter's target), and Inn price with a per chapter rise.
