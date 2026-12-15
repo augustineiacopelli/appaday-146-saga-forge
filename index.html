@@ -151,7 +151,7 @@ PASS 1 (2026-09-30, Opus): KIT:CORE and Shell. COMPLETE.
     Default affinity is computed by WS.codex.defaultAffinity from the relation table; the Affinity view previews the absorb
     option per taxonomy value and toggles absorbsOwnType on real families.
   Formula library (WS.rules.FORMULA_LIB, mirrored in Pass 5, parameter names and defaults are the contract):
-    phys.ff6 {levelDiv 256, defBase 256, mult 1, floor 1}; mag.ff6 {powerMult 4, levelDiv 32, defBase 256, floor 1};
+    phys.ff6 {levelDiv 256, defBase 256, mult 1, floor 1}; mag.ff6 {powerMult 1.6, levelDiv 80, defBase 256, floor 1};
     phys.sub {atkMult 1, defMult 0.5, floor 1}; mag.flat {magMult 1, mdefMult 0.5, floor 1}; heal.std {magMult 2, mult 1, floor 1};
     var.std {spread 0.1, roll 0.5}; exp.curve {base 40, exponent 2.1}; ap.curve {base 100, growth 2}; atb.fill {spdOffset 20, rate 8}.
     Each template has an expression mirror (FORMULA_LIB[id].expr) that Pass 5 must reproduce exactly in ENGINE:BATTLE templates.
@@ -5801,7 +5801,7 @@ details.cx-block > .cx-block-sum { padding: 0; }
     'mag.ff6': {
       id: 'mag.ff6', role: 'mag', kind: 'damage', label: 'Magic damage, FF6 style',
       expr: 'max(p.floor, floor((power * p.powerMult + a.level * a.mag * power / p.levelDiv) * (p.defBase - min(t.mdef, p.defBase - 1)) / p.defBase))',
-      params: { powerMult: 4, levelDiv: 32, defBase: 256, floor: 1 },
+      params: { powerMult: 1.6, levelDiv: 80, defBase: 256, floor: 1 },
       note: 'Spell power dominates. Level and magic add to it, and magic defense scales the total down.'
     },
     'phys.sub': {
@@ -8743,7 +8743,7 @@ var ENGINE_BATTLE = (function () {
   // Template registry. Parameter names, defaults and expressions mirror WS.rules.FORMULA_LIB exactly (the harness checks).
   var TEMPLATES = {
     'phys.ff6': { id: 'phys.ff6', role: 'phys', kind: 'damage', expr: 'max(p.floor, floor((power + a.level * a.level * a.str / p.levelDiv) * (p.defBase - min(t.def, p.defBase - 1)) / p.defBase * p.mult))', params: { levelDiv: 256, defBase: 256, mult: 1, floor: 1 } },
-    'mag.ff6': { id: 'mag.ff6', role: 'mag', kind: 'damage', expr: 'max(p.floor, floor((power * p.powerMult + a.level * a.mag * power / p.levelDiv) * (p.defBase - min(t.mdef, p.defBase - 1)) / p.defBase))', params: { powerMult: 4, levelDiv: 32, defBase: 256, floor: 1 } },
+    'mag.ff6': { id: 'mag.ff6', role: 'mag', kind: 'damage', expr: 'max(p.floor, floor((power * p.powerMult + a.level * a.mag * power / p.levelDiv) * (p.defBase - min(t.mdef, p.defBase - 1)) / p.defBase))', params: { powerMult: 1.6, levelDiv: 80, defBase: 256, floor: 1 } },
     'phys.sub': { id: 'phys.sub', role: 'phys', kind: 'damage', expr: 'max(p.floor, floor(a.str * p.atkMult + power - t.def * p.defMult))', params: { atkMult: 1, defMult: 0.5, floor: 1 } },
     'mag.flat': { id: 'mag.flat', role: 'mag', kind: 'damage', expr: 'max(p.floor, floor(power + a.mag * p.magMult - t.mdef * p.mdefMult))', params: { magMult: 1, mdefMult: 0.5, floor: 1 } },
     'heal.std': { id: 'heal.std', role: 'heal', kind: 'heal', expr: 'max(p.floor, floor((power + a.mag * p.magMult) * p.mult))', params: { magMult: 2, mult: 1, floor: 1 } },
